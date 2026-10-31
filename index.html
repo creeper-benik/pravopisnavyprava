@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#4aa8ff">
+<title>Pravopisná výprava</title>
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pravopis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+:root{--ink:#1d1d2b;--card:#fff;--r:16px;--accent:#5cb83a;--accent2:#7a4b22;--shadow:5px 5px 0 #1d1d2b;--bord:3px solid #1d1d2b;--bg:#4aa8ff}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);background:var(--bg);background-attachment:fixed;overflow-x:hidden;user-select:none}
+body[data-world=kostky]{--bg:linear-gradient(180deg,#4aa8ff 0%,#9fd8ff 62%,#8fd36a 62%,#6bb847 66%,#8b5a2b 66%,#6d4520 100%);--r:4px;--accent:#5cb83a;--accent2:#7a4b22;--shadow:5px 5px 0 #1d1d2b;--bord:3px solid #1d1d2b}
+body[data-world=had]{--bg:linear-gradient(rgba(0,255,170,.08) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(0,255,170,.08) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(circle at 50% 30%,#3a1466,#12051f 70%);--r:24px;--accent:#00c98c;--accent2:#ff3cac;--shadow:0 0 18px rgba(0,229,160,.7);--bord:3px solid #00e5a0}
+body[data-world=obby]{--bg:repeating-conic-gradient(#ffd43b 0 25%,#ffe680 0 50%) 0 0/64px 64px;--r:14px;--accent:#ff4d6d;--accent2:#4d96ff;--shadow:0 6px 0 #a4133c;--bord:3px solid #1d1d2b}
+body[data-world=vesmir]{--bg:radial-gradient(2px 2px at 20px 30px,#fff,transparent) 0 0/200px 200px,radial-gradient(2px 2px at 120px 90px,#fff,transparent) 0 0/200px 200px,radial-gradient(1.5px 1.5px at 60px 150px,#bdf,transparent) 0 0/200px 200px,radial-gradient(1px 1px at 170px 170px,#fff,transparent) 0 0/200px 200px,radial-gradient(ellipse at top,#2b1b6b,#070718 70%);--r:20px;--accent:#8c5cff;--accent2:#00d1ff;--shadow:0 0 20px rgba(140,92,255,.8);--bord:3px solid #8c5cff}
+body[data-world=more]{--bg:radial-gradient(circle at 15% 95%,rgba(255,255,255,.18) 0 4%,transparent 5%),radial-gradient(circle at 85% 70%,rgba(255,255,255,.15) 0 3%,transparent 4%),linear-gradient(180deg,#48cae4,#0077b6 50%,#03045e);--r:28px;--accent:#00a6c8;--accent2:#ffb703;--shadow:0 6px 0 #03045e;--bord:3px solid #03045e}
+body[data-world=drak]{--bg:radial-gradient(circle at 50% 120%,#ff7b00 0,#9d0208 35%,#370617 65%,#1a0306 100%);--r:10px;--accent:#e85d04;--accent2:#ffd60a;--shadow:0 0 22px rgba(255,123,0,.8);--bord:3px solid #ffd60a}
+body[data-world=rytmus]{--bg:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 22px,transparent 22px 44px),linear-gradient(180deg,#1b0b4d 0%,#3a0ca3 45%,#0466c8 100%);--r:6px;--accent:#7b2cff;--accent2:#00c2e0;--shadow:0 0 0 3px #000,0 0 20px rgba(0,240,255,.8);--bord:3px solid #00f0ff}
+body[data-world=rytmus] #bgDeco{animation:beat .48s ease-in-out infinite alternate}
+body[data-world=rytmus] #bgDeco::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:conic-gradient(from 135deg at 50% 0,#00f0ff 0 90deg,transparent 90deg) 0 0/46px 46px repeat-x,#000;border-top:3px solid #00f0ff;box-shadow:0 0 18px #00f0ff;animation:run 1.2s linear infinite}
+@keyframes beat{from{background:radial-gradient(circle at 50% 40%,rgba(0,240,255,.0),transparent 60%)}to{background:radial-gradient(circle at 50% 40%,rgba(0,240,255,.16),transparent 60%)}}
+@keyframes run{to{background-position:-46px 0,0 0}}
+body[data-world=rytmus] .node{background:linear-gradient(135deg,#00e5ff,#7b2cff);box-shadow:inset 0 0 0 9px rgba(0,0,0,.28),inset 0 0 0 13px rgba(255,255,255,.35),0 0 0 3px #000,0 0 22px #00f0ff;border:3px solid #fff}
+body[data-world=rytmus] .node.boss{background:linear-gradient(135deg,#ff2bd6,#ffe600)}
+body[data-world=rytmus] .banner .wn{font-style:italic;text-transform:uppercase;text-shadow:0 0 10px #00f0ff,3px 3px 0 #ff2bd6}
+#bgDeco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#bgDeco span{position:absolute;opacity:.35;animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(12deg)}}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) 12px 100px}
+#nav{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
+.lwrap{padding-top:calc(10px + env(safe-area-inset-top))!important}
+.hidden{display:none!important}
+/* top bar */
+#top{position:relative;z-index:5;display:flex;gap:6px;align-items:center;padding:10px 0}
+.pill{background:rgba(255,255,255,.9);border:var(--bord);border-radius:999px;padding:2px 10px;font-weight:800;font-size:17px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.pill.me{flex:1;min-width:0;overflow:hidden}
+.pill.me .nm{overflow:hidden;text-overflow:ellipsis}
+.lvl{background:var(--accent);color:#fff;border-radius:999px;padding:0 8px;font-size:14px}
+/* cards & buttons */
+.card{background:var(--card);border:var(--bord);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.btn{font:inherit;font-weight:800;font-size:20px;border:var(--bord);border-radius:var(--r);background:var(--accent);color:#fff;padding:10px 22px;box-shadow:var(--shadow);cursor:pointer;transition:transform .08s;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(3px) scale(.98)}
+.btn.alt{background:var(--accent2)}
+.btn.ghost{background:#fff;color:var(--ink);text-shadow:none}
+.btn:disabled{filter:grayscale(1);opacity:.5}
+.big{width:100%;font-size:24px;padding:14px}
+h1,h2,h3{margin:.2em 0;line-height:1.1}
+/* banner */
+.banner{text-align:center;color:#fff;padding:8px 6px 4px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.banner .wn{font-size:34px;font-weight:800;letter-spacing:.5px}
+body[data-world=kostky] .banner .wn{font-family:'Courier New',monospace;text-transform:uppercase;font-size:30px;text-shadow:3px 3px 0 #3a3a3a}
+body[data-world=had] .banner .wn,body[data-world=vesmir] .banner .wn{text-shadow:0 0 12px var(--accent),0 0 24px var(--accent2)}
+.banner .ws{font-size:17px;opacity:.95}
+.wnav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wnav button{font-size:22px;width:44px;height:44px;border-radius:50%;border:var(--bord);background:#fff;cursor:pointer}
+.wnav button:disabled{opacity:.3}
+.goal{margin:8px 0;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.bar{flex:1;height:16px;background:#e6e6ee;border-radius:999px;overflow:hidden;border:2px solid rgba(0,0,0,.15)}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .6s}
+/* map path */
+.path{display:flex;flex-direction:column;align-items:center;gap:26px;padding:26px 0 30px}
+.nodeWrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.node{position:relative;width:86px;height:86px;border-radius:var(--r);border:var(--bord);background:var(--accent);color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+body[data-world=kostky] .node{background:linear-gradient(#5cb83a 0 28%,#4a9a2c 28% 34%,#8b5a2b 34%);font-family:'Courier New',monospace}
+body[data-world=had] .node,body[data-world=more] .node{border-radius:50%}
+body[data-world=obby] .node{transform:rotate(-4deg)}
+body[data-world=vesmir] .node{border-radius:30% 70% 70% 30%/30% 30% 70% 70%}
+body[data-world=drak] .node{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:none;box-shadow:none;background:linear-gradient(#ffba08,#e85d04)}
+.node:hover{transform:scale(1.07)}
+.node.locked{background:#9a9aa8!important;filter:grayscale(1);cursor:not-allowed;opacity:.85}
+.node.boss{width:112px;height:112px;font-size:56px;background:linear-gradient(135deg,#ff4d6d,#7b2cbf)}
+.node.cur{animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:var(--shadow),0 0 0 0 rgba(255,255,255,.8)}50%{box-shadow:var(--shadow),0 0 0 14px rgba(255,255,255,0)}}
+.stars{font-size:16px;height:20px;letter-spacing:1px;margin-top:2px;filter:drop-shadow(0 1px 0 #000)}
+.nlabel{font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:0 8px;border-radius:999px;margin-top:2px;max-width:150px;text-align:center}
+.hero{position:absolute;top:-46px;font-size:40px;animation:bob 1s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 4px 2px rgba(0,0,0,.4))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* nav */
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;justify-content:center;gap:4px;padding:8px;background:rgba(255,255,255,.95);border-top:var(--bord)}
+#nav button{flex:1;max-width:130px;font:inherit;font-weight:800;font-size:13px;border:none;background:none;border-radius:12px;padding:4px;cursor:pointer;color:#555}
+#nav button b{display:block;font-size:26px;line-height:1}
+#nav button.on{background:var(--accent);color:#fff}
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.tile{text-align:center;padding:12px}
+.tile .ic{font-size:46px;line-height:1.1}
+.tile.lock{filter:grayscale(1);opacity:.5}
+.tile small{display:block;color:#555;line-height:1.2}
+.sec{margin:14px 0}
+.titleW{color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);text-align:center;font-size:30px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row .lbl{width:150px;font-weight:700;font-size:15px}
+/* lesson */
+#lesson{position:fixed;inset:0;z-index:10;background:var(--bg);background-attachment:fixed;overflow-y:auto}
+.lwrap{max-width:620px;margin:0 auto;padding:10px 12px 200px;position:relative;z-index:1}
+.lhead{display:flex;align-items:center;gap:10px}
+.lhead .x{font-size:22px;width:42px;height:42px;border-radius:50%;border:var(--bord);background:#fff;cursor:pointer;flex:none}
+.pbar{flex:1;height:22px;background:rgba(255,255,255,.7);border:var(--bord);border-radius:999px;overflow:hidden}
+.pbar>div{height:100%;width:0;background:linear-gradient(90deg,#ffd60a,#80ed99);transition:width .4s}
+#combo{font-weight:800;font-size:22px;color:#fff;min-width:64px;text-align:right;text-shadow:0 2px 0 #000}
+#combo.hot{color:#ffd60a;animation:flame .5s infinite alternate}
+@keyframes flame{to{transform:scale(1.15);text-shadow:0 0 12px #ff7b00}}
+.arena{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 10px 6px;min-height:130px}
+.fighter{font-size:66px;line-height:1;position:relative;filter:drop-shadow(0 6px 3px rgba(0,0,0,.4))}
+.hpx{display:inline-block;vertical-align:middle;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.35))}
+.hpx svg{width:100%;height:100%;display:block}
+.fighter.me{line-height:0}
+.shopLock .hpx{filter:brightness(.35) drop-shadow(2px 3px 0 rgba(0,0,0,.35))}
+.foe{display:flex;flex-direction:column;align-items:center}
+.foe.boss #foeE{font-size:100px}
+.hp{width:120px;height:14px;background:#333;border:2px solid #fff;border-radius:999px;overflow:hidden;margin-bottom:6px}
+.hp>div{height:100%;background:linear-gradient(90deg,#ff4d6d,#ff9f1c);transition:width .3s}
+.bossTag{font-size:14px;font-weight:800;color:#fff;background:#d00000;padding:0 8px;border-radius:6px;margin-bottom:4px}
+.vs{color:#fff;font-weight:800;font-size:22px;opacity:.7;align-self:center;text-shadow:0 2px 0 #000}
+#foeE.hit{animation:hit .35s}
+@keyframes hit{0%{transform:translateX(0)}25%{transform:translateX(14px) rotate(8deg);filter:brightness(3)}60%{transform:translateX(-8px)}100%{transform:none}}
+#foeE.dead{animation:dead .9s forwards}
+@keyframes dead{40%{transform:scale(1.4) rotate(40deg);filter:brightness(3)}100%{transform:scale(0) rotate(360deg);opacity:0}}
+.shakeMe{animation:hit .4s}
+#flash{position:fixed;inset:0;background:#ff0000;opacity:0;pointer-events:none;z-index:11;transition:opacity .25s}
+.qcard{margin-top:6px}
+.qtopic{font-size:14px;font-weight:700;color:#777;text-transform:uppercase;letter-spacing:.5px}
+.qprompt{font-size:22px;font-weight:800;margin:2px 0 10px}
+.qtext{font-size:40px;font-weight:800;text-align:center;margin:12px 0 18px;line-height:1.3;word-wrap:break-word}
+.qtext.sent{font-size:27px}
+.gap{display:inline-block;min-width:.9em;border-bottom:4px solid var(--accent);color:var(--accent);text-align:center;animation:blink 1s infinite}
+.gap.ok{color:#2b9348;border-color:#2b9348;animation:none}
+.gap.bad{color:#d00000;border-color:#d00000;animation:none}
+@keyframes blink{50%{opacity:.4}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts.list{grid-template-columns:1fr}
+.opt{font:inherit;font-weight:800;font-size:34px;background:#fff;color:var(--ink);border:3px solid #d0d0dc;border-bottom-width:7px;border-radius:16px;padding:10px;cursor:pointer;position:relative;transition:transform .08s}
+.opts.list .opt,.opts.words .opt{font-size:21px;text-align:left;padding:10px 14px 10px 42px}
+.opt .k{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:#999;border:2px solid #ddd;border-radius:6px;padding:0 5px}
+.opts:not(.list):not(.words) .opt .k{top:8px;transform:none}
+.opt:hover{border-color:var(--accent)}
+.opt:active{transform:translateY(3px)}
+.opt.ok{background:#d7ffb8;border-color:#58cc02;color:#2b7a00}
+.opt.bad{background:#ffdfe0;border-color:#ff4b4b;color:#c00}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
+.chip{font:inherit;font-weight:700;font-size:24px;background:#fff;border:3px solid #d0d0dc;border-bottom-width:6px;border-radius:12px;padding:2px 12px;cursor:pointer}
+.chip.sel{background:#fff3bf;border-color:#fab005}
+.chip.ok{background:#d7ffb8;border-color:#58cc02}
+.chip.miss{background:#ffdfe0;border-color:#ff4b4b}
+.series{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
+.series span{background:#f1f3f5;border-radius:10px;padding:4px 12px;font-size:22px;font-weight:700}
+.series span.q{background:#fff3bf;border:3px dashed #fab005;min-width:90px;text-align:center}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:12;transform:translateY(110%);transition:transform .25s}
+#sheet.show{transform:none}
+#sheet .in{max-width:620px;margin:0 auto;padding:16px 18px 22px;border-top:4px solid;border-radius:20px 20px 0 0}
+#sheet.ok .in{background:#d7ffb8;border-color:#58cc02;color:#2b7a00}
+#sheet.bad .in{background:#ffdfe0;border-color:#ff4b4b;color:#a00}
+#sheet h3{font-size:28px}
+#sheet p{margin:4px 0 12px;font-size:18px;font-weight:600;color:#333}
+#sheet.ok .btn{background:#58cc02}
+#sheet.bad .btn{background:#ff4b4b}
+.floatTxt{position:fixed;z-index:30;font-weight:800;font-size:30px;color:#ffd60a;text-shadow:0 3px 0 #000,0 0 14px #ff7b00;pointer-events:none;white-space:nowrap;animation:up 1.2s forwards}
+@keyframes up{0%{transform:translate(-50%,0) scale(.5);opacity:0}20%{transform:translate(-50%,-10px) scale(1.2);opacity:1}100%{transform:translate(-50%,-90px) scale(1);opacity:0}}
+.proj{position:fixed;z-index:25;font-size:40px;pointer-events:none}
+/* overlay / celebration */
+#overlay{position:fixed;inset:0;z-index:20;background:rgba(10,10,30,.72);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.cele{position:relative;text-align:center;max-width:430px;width:100%;color:#fff}
+.cele .rays{position:absolute;left:50%;top:90px;width:700px;height:700px;margin:-350px 0 0 -350px;background:repeating-conic-gradient(rgba(255,214,10,.35) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 12s linear infinite;-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%);mask:radial-gradient(circle,#000 20%,transparent 65%);pointer-events:none}
+.cele.t5 .rays{background:repeating-conic-gradient(#ff4d6d 0 8deg,#ffd60a 8deg 16deg,#4cc9f0 16deg 24deg,#80ed99 24deg 32deg,transparent 32deg 40deg);opacity:.6;animation-duration:5s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cele .ic{position:relative;font-size:120px;line-height:1.1;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.cele.t4 .ic,.cele.t5 .ic{font-size:150px;animation:pop .8s cubic-bezier(.2,1.6,.4,1) both,wob 2s 1s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes wob{50%{transform:scale(1.08) rotate(5deg)}}
+.cele h1{position:relative;font-size:38px;animation:pop .6s .2s both;text-shadow:0 4px 0 rgba(0,0,0,.4)}
+.cele.t3 h1,.cele.t4 h1,.cele.t5 h1{background:linear-gradient(90deg,#ffd60a,#ff9f1c,#ff4d6d,#c77dff,#4cc9f0,#ffd60a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .6s .2s both,grad 2s linear infinite;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.5))}
+.cele.t5 h1{font-size:46px}
+@keyframes grad{to{background-position:200% 0}}
+.cele p{position:relative;font-size:20px;font-weight:600;margin:6px 0 20px}
+.cele .tag{position:relative;display:inline-block;background:#ffd60a;color:#1d1d2b;font-weight:800;border-radius:999px;padding:2px 14px;margin-bottom:6px;font-size:15px;letter-spacing:1px}
+.result .stars3{font-size:64px;letter-spacing:6px}
+.result .stars3 span{display:inline-block;opacity:.2;filter:grayscale(1)}
+.result .stars3 span.on{animation:starOn .5s both;opacity:1;filter:none}
+@keyframes starOn{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.5)}100%{transform:scale(1)}}
+.rstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 20px}
+.rstats div{background:rgba(255,255,255,.15);border-radius:14px;padding:8px;font-size:15px}
+.rstats b{display:block;font-size:26px}
+.modal{background:#fff;color:var(--ink);border-radius:20px;padding:20px;max-width:430px;width:100%;text-align:center}
+.modal input{font:inherit;font-size:22px;width:100%;padding:10px 14px;border:3px solid #ccc;border-radius:12px;margin:8px 0 12px;text-align:center}
+.avs{display:flex;gap:10px;justify-content:center;margin:8px 0 16px;flex-wrap:wrap}
+.avs button{display:flex;flex-direction:column;align-items:center;font:inherit;font-weight:700;font-size:13px;background:#f1f3f5;border:3px solid transparent;border-radius:16px;padding:4px 10px;cursor:pointer}
+.avs button.on{border-color:var(--accent);background:#e6fcf5}
+body.shake #app,body.shake #lesson,body.shake .cele{animation:shk .5s}
+@keyframes shk{20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(5px,3px)}}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:#1d1d2b;color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+@media (max-width:420px){.qtext{font-size:34px}.qtext.sent{font-size:23px}.fighter{font-size:54px}.opt{font-size:30px}.pill{font-size:15px;padding:2px 7px}}
+</style>
+</head>
+<body data-world="kostky">
+<div id="bgDeco"></div>
+<div id="app">
+  <header id="top"></header>
+  <main id="view"></main>
+</div>
+<nav id="nav">
+  <button data-v="map" class="on"><b>🗺️</b>Mapa</button>
+  <button data-v="trophy"><b>🏆</b>Trofeje</button>
+  <button data-v="shop"><b>🛒</b>Obchod</button>
+  <button data-v="profile"><b>👤</b>Profil</button>
+</nav>
+<div id="lesson" class="hidden">
+  <div class="lwrap">
+    <div class="lhead"><button class="x" id="lClose" title="Ukončit">✕</button><div class="pbar"><div id="pfill"></div></div><div id="combo"></div></div>
+    <div class="arena">
+      <div class="fighter me" id="me"></div>
+      <div class="vs">VS</div>
+      <div class="foe" id="foe"><div class="bossTag hidden" id="bossTag">BOSS</div><div class="hp"><div id="hpfill"></div></div><div class="fighter" id="foeE"></div></div>
+    </div>
+    <div class="card qcard" id="qArea"></div>
+  </div>
+  <div id="sheet"><div class="in"></div></div>
+</div>
+<div id="flash"></div>
+<div id="overlay" class="hidden"></div>
+<div id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+/* =====================================================================
+   PRAVOPISNÁ VÝPRAVA – čeština pro 4. ročník
+   ===================================================================== */
+
+/* ---------------------- OBSAH: VYJMENOVANÁ SLOVA ---------------------- */
+const VS = {
+  B:["být","bydlit","obyvatel","byt","příbytek","nábytek","dobytek","obyčej","bystrý","bylina","kobyla","býk","Přibyslav"],
+  L:["slyšet","mlýn","blýskat se","polykat","plynout","plýtvat","vzlykat","lysý","lýko","lýtko","lyže","pelyněk","plyš"],
+  M:["my","mýt","myslit","mýlit se","hmyz","myš","hlemýžď","mýtit","zamykat","smýkat","dmýchat","chmýří","nachomýtnout se","Litomyšl"],
+  P:["pýcha","pytel","pysk","netopýr","slepýš","pyl","kopyto","klopýtat","třpytit se","zpytovat","pykat","pýr","pýřit se","čepýřit se"],
+  S:["syn","sytý","sýr","syrový","sychravý","usychat","sýkora","sýček","sysel","syčet","sypat"],
+  V:["vy","vykat","vysoký","výskat","zvykat","žvýkat","vydra","výr","vyžle","povyk","výheň","cavyky","vyza"],
+  Z:["brzy","jazyk","nazývat se","Ruzyně"]
+};
+const LETTERS = ["B","L","M","P","S","V","Z"];
+
+/* Slova s mezerou. {správně} nebo {správně|špatně}; za # vlastní vysvětlení */
+const GW = {
+B:["b{ý}t","b{y}dlit","b{y}dliště","ob{y}vatel","ob{y}vatelstvo","b{y}t","příb{y}tek","náb{y}tek","dob{y}tek","dob{y}tčí","ob{y}čej","ob{y}čejný","b{y}strý","b{y}strost","b{y}lina","b{y}linkový","kob{y}la","kob{y}lka","b{ý}k","b{ý}čí","Přib{y}slav","zb{y}tek","zb{y}tečný","b{y}tost","ub{y}tovna","b{ý}valý",
+   "b{í}lý","b{í}lek","ob{i}lí","ob{i}lnina","b{i}skup","b{i}č","b{i}čík","hb{i}tý","b{i}tva"],
+L:["sl{y}šet","sl{ý}chat","ml{ý}n","ml{y}nář","bl{ý}skat se","bl{ý}skavice","pol{y}kat","spol{y}kat","pl{y}nout","pl{y}n","pl{y}nulý","pl{ý}tvat","vzl{y}kat","l{y}sý","l{y}sina","l{ý}ko","l{ý}tko","l{y}že","l{y}žař","l{y}žovat","pel{y}něk","pl{y}š","pl{y}šový",
+   "l{i}st","l{í}pa","l{i}ška","l{í}ný","l{i}dé","l{i}monáda","l{í}znout","sl{i}va","bl{i}kat#blikat (světlo bliká) není vyjmenované slovo → i. Pozor: blýskat se ano!","pl{i}vat","l{i}tovat","kl{i}d","pl{í}ce#plíce nejsou vyjmenované slovo → í (plyš ano!)."],
+M:["m{y}","m{ý}t","um{ý}vadlo","m{ý}dlo","m{y}slit","m{y}šlenka","m{ý}lit se","m{ý}lka","om{y}l","hm{y}z","m{y}š","m{y}ška","hlem{ý}žď","m{ý}tit","m{ý}tina","zam{y}kat","odem{y}kat","sm{ý}kat","sm{y}k","dm{ý}chat","chm{ý}ří","nachom{ý}tnout se","Litom{y}šl",
+   "m{i}lý","m{í}č","m{i}nuta","m{i}ska","sm{í}ch","m{í}sto","zm{i}je","m{i}lovat","m{i}nce","m{í}r","kom{í}n","m{í}t#mít = vlastnit → í. (mýt = umývat → ý)"],
+P:["p{ý}cha","p{y}šný","p{y}tel","p{y}tlík","p{y}sk","netop{ý}r","slep{ý}š","p{y}l","op{y}lovat","kop{y}to","kop{y}tník","klop{ý}tat","třp{y}tit se","třp{y}tivý","zp{y}tovat","p{y}kat","p{ý}r","p{ý}řit se","čep{ý}řit se",
+   "p{í}sek","p{i}la","p{í}smeno","p{i}škot","p{i}tný","p{i}rát","p{i}javice","p{í}chat","p{í}seň","kap{i}tán","p{i}lot","op{i}ce","p{i}lný"],
+S:["s{y}n","s{y}nek","s{y}tý","nas{y}tit","s{ý}r","s{ý}rový","s{y}rový#syrový = nevařený. Je to vyjmenované slovo → y.","s{y}chravý","us{y}chat","vys{y}chat","s{ý}kora","s{ý}korka","s{ý}ček","s{y}sel","s{y}čet","s{y}pat","pos{y}pat","s{y}pký",
+   "s{í}la","s{i}lnice","s{í}to","s{i}rup","s{i}rotek","s{i}lný","s{í}ť","s{i}réna","s{í}dliště","pos{í}lat"],
+V:["v{y}","v{y}kat","v{y}soký","v{ý}ška","v{ý}skat","zv{y}kat","zv{y}k","žv{ý}kat","žv{ý}kačka","v{y}dra","v{ý}r","v{y}žle","pov{y}k","v{ý}heň","cav{y}ky","v{y}za",
+   "v{ý}let#Předpona vý- se píše vždy s ý.","v{y}běhnout#Předpona vy- se píše vždy s y.","v{ý}hra#Předpona vý- se píše vždy s ý.","v{y}hrát#Předpona vy- se píše vždy s y.",
+   "v{i}dět","v{í}tr","v{i}šně","v{í}la","v{i}dlička","v{í}tat","v{i}ditelný","v{í}čko","v{i}tamín","v{í}kend","v{í}r#vír = točící se voda → í. (výr je pták → ý)"],
+Z:["brz{y}","jaz{y}k","jaz{y}kový","jaz{ý}ček","naz{ý}vat se","oz{ý}vat se","Ruz{y}ně",
+   "z{i}ma","z{í}tra","z{i}mní","z{í}vat#zívat (když jsi ospalý) → í. Není to vyjmenované slovo.","kaz{i}t","voz{í}k","koz{í}","z{í}skat","jez{í}rko"]
+};
+
+/* Věty */
+const GS = {
+B:["Na louce roste léčivá b{y}lina.","B{y}dlíme v panelovém domě.","V obýváku máme nový náb{y}tek.","Na pastvě se pase dob{y}tek.","Ten kluk je opravdu b{y}strý.","Kob{y}la běžela se svým hříbětem.","Na louce se pase mohutný b{ý}k.","Chci b{ý}t kosmonautem.","Ob{y}vatelé vesnice slavili posvícení.","Zb{y}tek dortu sníme zítra.","Babička má b{í}lé vlasy.","Na poli roste zlaté ob{i}lí.","Ob{y}čejně vstávám v sedm hodin.","Nesmíš b{í}t svého bratra!#bít = tlouct, udeřit → í. (být = existovat → ý)"],
+L:["Sl{y}šíš ten zvuk?","Ve ml{ý}ně se mele mouka.","Venku se bl{ý}ská, bude bouřka.","Řeka pomalu pl{y}ne údolím.","Nepl{ý}tvej vodou!","Holčička tiše vzl{y}kala.","V zimě jezdíme na l{y}žích.","Strýc má na hlavě l{y}sinu.","Bolí mě l{ý}tko.","Mám rád pl{y}šové hračky.","Ze stromu padá žlutý l{i}st.","L{i}ška se schovala v noře.","Na rohu bl{i}ká semafor.#blikat není vyjmenované slovo → i.","Pol{y}kej pomalu, ať se nezakuckáš."],
+M:["M{y} jsme dnes vyhráli!","Dej m{i} prosím tu tužku.#mi = mně (komu? mně) → i. Není to zájmeno „my“.","Před jídlem si m{y}ji ruce.","Kočka chytila m{y}š.","Hm{y}z má šest nohou.","Hlem{ý}žď nese svůj domeček.","Promiň, m{ý}lil jsem se.","Nezapomeň zam{y}kat dveře.","Pampeliška má lehké chm{ý}ří.","M{y}slím na tebe.","Hrajeme si s m{í}čem.","Chtěl bych m{í}t psa.#mít = vlastnit → í.","Babička je moc m{i}lá.","O prázdninách pojedeme do Litom{y}šle."],
+P:["Netop{ý}r spí hlavou dolů.","Brambory jsou v p{y}tli.","Včely sbírají p{y}l.","Kůň má tvrdé kop{y}to.","Klop{ý}tl jsem o kámen.","Sníh se na slunci třp{y}tí.","Slep{ý}š není had, ale ještěrka.","Kohout se čep{ý}ří.","Za svou chybu teď musí p{y}kat.","Děti si hrají na p{í}sku.","Táta řeže dřevo p{i}lou.","Op{i}ce skáče po stromech.","Je p{y}šný na svůj obrázek.","Sestra se p{ý}řila, když ji chválili."],
+S:["Můj s{y}n chodí do čtvrté třídy.","Po obědě jsem s{y}tý.","Ke snídani mám chleba se s{ý}rem.","Mrkev jím ráda i s{y}rovou.","Venku je s{y}chravé počasí.","Prádlo na šňůře rychle us{y}chá.","Na krmítku sedí s{ý}kora.","V noci houká s{ý}ček.","S{y}sel si dělá zásoby na zimu.","Had potichu s{y}čí.","Babička s{y}pe slepicím zrní.","Vítěz měl obrovskou s{í}lu.","Přes s{i}lnici chodíme po přechodu.","Dnes s{i} půjčím knížku.#si = sobě → i."],
+V:["V{y} jste ale šikovní!","Dospělým v{y}káme.","Ta věž je hodně v{y}soká.","Děti radostí v{ý}skaly.","Zv{y}kl jsem si na nové spolužáky.","Nežv{ý}kej s otevřenou pusou.","V řece plave v{y}dra.","V lese houká v{ý}r.","Naše v{y}žle rádo běhá.","Ve třídě byl strašný pov{y}k.","Kovář pracoval u v{ý}hně.","Nedělej cav{y}ky a pojď!","Venku fouká studený v{í}tr.","Na zahradě dozrály v{i}šně.","Zítra jedeme na v{ý}let.#Předpona vý- se píše vždy s ý."],
+Z:["Přijdu domů brz{y}.","Pes má dlouhý jaz{y}k.","Ten pták se naz{ý}vá strakapoud.","Letadlo přistálo na letišti v Ruz{y}ni.","Z lesa se oz{ý}vá kukačka.","V z{i}mě stavíme sněhuláky.","Z{í}tra půjdeme do kina.","Jsem unavený, pořád z{í}vám.","Učíme se anglický jaz{y}k.","Pozor, ať tu hračku nekaz{í}š."]
+};
+
+/* Doplňování písmen */
+const DOPL = {
+TVRDE:["h{y}bat","ch{y}ba","k{y}selý","r{y}ba","d{ý}ně","t{y}gr","n{y}ní","k{y}tara","ch{y}tat","r{y}chle","t{y}č","d{ý}m","k{y}vadlo","ch{y}trý","r{y}tíř","t{ý}den","d{y}chat","h{y}ena"],
+MEKKE:["ž{i}vot","š{i}kovný","č{í}slo","ř{í}kat","c{i}bule","ž{i}rafa","č{i}stý","ř{i}dič","c{i}tron","š{í}p","j{í}st","j{i}stě","ž{í}zeň","š{i}ška","c{i}rkus"],
+PAROVE:["hra{d|t}#Ověř si: hrad → hrady.","le{d|t}#Ověř si: led → ledy.","zu{b|p}#Ověř si: zub → zuby.","du{b|p}#Ověř si: dub → duby.","sní{h|ch}#Ověř si: sníh → sněhu.","ko{s|z}#Ověř si: kos → kosi.","vů{z|s}#Ověř si: vůz → vozy.","mrá{z|s}#Ověř si: mráz → mrazy.","nů{ž|š}#Ověř si: nůž → nože.","ko{š|ž}#Ověř si: koš → koše.","chlé{b|p}#Ověř si: chléb → chleba.","hři{b|p}#Ověř si: hřib → hřiby.","lo{ď|ť}#Ověř si: loď → lodě.","le{v|f}#Ověř si: lev → lvi.","bře{h|ch}#Ověř si: břeh → břehy.","pla{t|d}#Ověř si: plat → platy.","ry{b|p}ka#Ověř si: rybka → ryba.","sa{d|t}#Ověř si: sad → sady.","kro{k|g}#Ověř si: krok → kroky.","obra{z|s}#Ověř si: obraz → obrazy.","ku{s|z}#Ověř si: kus → kusy.","ho{ch|h}#Ověř si: hoch → hocha."],
+UU:["{ú}kol","{ú}terý","{ú}směv","{ú}l","{ú}tok","{ú}žasný","d{ů}m","k{ů}ň","st{ů}l","r{ů}že","n{ů}ž","kr{ů}ta","m{ů}j","sm{ů}la","p{ů}da","l{ů}žko","dom{ů}","k{ů}ra","p{ů}lka","pr{ů}vodce","ne{ú}spěch#Po předponě ne- zůstává ú: ne-úspěch."],
+JE:["ob{je|ě}dnat#ob + jednat → objednat (je).","ob{ě|je}d#oběd → píšeme ě.","v{je|ě}zd#v + jezd → vjezd (je).","v{ě|je}tev#větev → píšeme ě.","b{ě|je}hat#běhat → píšeme ě.","p{ě|je}na#pěna → píšeme ě.","v{ě|je}řit#věřit → píšeme ě.","ob{je|ě}vit#ob + jevit → objevit (je).","v{je|ě}t#v + jet → vjet (je).","zv{ě|je}davý#zvědavý → píšeme ě.","ob{je|ě}m#ob + jem → objem (je).","p{ě|je}t#pět → píšeme ě.","v{ě|je}c#věc → píšeme ě.",
+    "zapo{mně|mě}l#zapomenout → zapomněl. Je tam mn, proto mně.","vzpo{mně|mě}l#vzpomenout → vzpomněl. Je tam mn, proto mně.","{mě|mně}síc#měsíc → mě (není tam mn).","{mě|mně}sto#město → mě.","pa{mě|mně}ť#paměť → mě.","z{mě|mně}na#změna → mě.","{mě|mně}kký#měkký → mě."]
+};
+
+/* Velká písmena – výběr: [správně, špatně..., vysvětlení] */
+const CAPS_CHOICE = [
+["Vltava","vltava","Jména řek píšeme s velkým písmenem."],
+["Sněžka","sněžka","Jména hor píšeme s velkým písmenem."],
+["Labe","labe","Jména řek píšeme s velkým písmenem."],
+["Šumava","šumava","Jména pohoří píšeme s velkým písmenem."],
+["Krkonoše","krkonoše","Jména pohoří píšeme s velkým písmenem."],
+["Česká republika","Česká Republika","česká republika","Velké je jen první slovo: Česká republika."],
+["Spojené státy americké","Spojené Státy Americké","spojené státy americké","Velké je jen první slovo: Spojené státy americké."],
+["Velká Británie","Velká británie","velká Británie","Velká Británie – obě slova velká."],
+["Slovensko","slovensko","Názvy států píšeme s velkým písmenem."],
+["Evropa","evropa","Světadíly píšeme s velkým písmenem."],
+["pondělí","Pondělí","Dny v týdnu píšeme s malým písmenem."],
+["leden","Leden","Měsíce píšeme s malým písmenem."],
+["Vánoce","vánoce","Svátky Vánoce a Velikonoce píšeme s velkým písmenem."],
+["Velikonoce","velikonoce","Svátky Vánoce a Velikonoce píšeme s velkým písmenem."],
+["Štědrý den","Štědrý Den","štědrý den","Štědrý den – velké je jen první slovo."],
+["Nový rok","Nový Rok","nový rok","Svátek Nový rok – velké je jen první slovo."],
+["Čech","čech","Obyvatele zemí píšeme s velkým písmenem: Čech, Slovák."],
+["Němec","němec","Obyvatele zemí píšeme s velkým písmenem."],
+["čeština","Čeština","Názvy jazyků píšeme s malým písmenem: čeština, angličtina."],
+["anglicky","Anglicky","Mluvit anglicky – s malým písmenem."],
+["český","Český","Přídavné jméno český píšeme s malým písmenem."],
+["Jizerské hory","Jizerské Hory","jizerské hory","Jizerské hory – slovo hory je malé."],
+["Nové Město na Moravě","Nové město na Moravě","Nové Město Na Moravě","V názvech měst jsou velká všechna slova kromě předložek."],
+["Ústí nad Labem","Ústí Nad Labem","ústí nad Labem","V názvech měst jsou velká všechna slova kromě předložek."],
+["Hradec Králové","Hradec králové","hradec Králové","V názvech měst jsou velká všechna slova."],
+["Kutná Hora","Kutná hora","kutná Hora","V názvech měst jsou velká všechna slova."],
+["náměstí Míru","Náměstí míru","náměstí míru","Slovo náměstí je malé, jméno náměstí velké."],
+["Na Příkopě","na Příkopě","Na příkopě","Ulice začínající předložkou: velká je předložka i jméno."],
+["Karlův most","Karlův Most","karlův most","Karlův most – velké je jen první slovo."],
+["Pražský hrad","Pražský Hrad","pražský hrad","Pražský hrad – velké je jen první slovo."],
+["Národní divadlo","Národní Divadlo","národní divadlo","Národní divadlo – velké je jen první slovo."],
+["Atlantský oceán","Atlantský Oceán","atlantský oceán","Atlantský oceán – slovo oceán je malé."],
+["Středozemní moře","Středozemní Moře","středozemní moře","Středozemní moře – slovo moře je malé."],
+["Alík","alík","Jména zvířat píšeme s velkým písmenem."],
+["pes","Pes","Obecné slovo pes píšeme s malým písmenem."],
+["řeka","Řeka","Obecné slovo řeka je malé (ale Vltava velké)."],
+["město","Město","Obecné slovo město je malé (ale Praha velké)."]
+];
+
+/* Věty se správnými velkými písmeny */
+const CAPS_SENT = [
+"Petr jel s tátou do Prahy.","Náš pes Alík rád běhá u řeky.","O prázdninách pojedeme na Šumavu.","Babička bydlí v Ostravě.","Nejvyšší horou Česka je Sněžka.","Teta Jana nám poslala dopis z Brna.","V pondělí jdeme s Evou do kina.","Kočka Micka spí na gauči.","Labe teče do Německa.","Na Vánoce pojedeme k dědovi do Plzně.","Moje kamarádka Lucie mluví anglicky.","Karlův most stojí v Praze.","Mamka koupila sýr v obchodě.","Bratr Tomáš hraje fotbal za Spartu.","Pražský hrad navštívilo mnoho turistů.","Ve čtvrtek přijede strýc Pavel z Olomouce.","V Krkonoších jsme stavěli sněhuláka.","Naše třída jela na výlet do Kutné Hory.","V létě se koupeme v Lipně.","Dědeček Josef bydlí v Hradci Králové.","Moje sestra Anna má kočku Mourka.","Na Šumavě pramení řeka Vltava.","Teta Věra přiletěla z Itálie.","V sobotu jsme byli v Národním divadle.","Ze Sněžky je krásný výhled.","Pejsek Rex rád aportuje."
+];
+
+const TOPIC_NAMES = {B:"Vyjmenovaná slova po B",L:"Vyjmenovaná slova po L",M:"Vyjmenovaná slova po M",P:"Vyjmenovaná slova po P",S:"Vyjmenovaná slova po S",V:"Vyjmenovaná slova po V",Z:"Vyjmenovaná slova po Z",CAPS:"Velká písmena",DOPL:"Doplňování písmen"};
+const ALL_TOPICS = [...LETTERS,"CAPS","DOPL"];
+
+const PLAN = [
+ {t:"Vyjmenovaná slova po B",topics:["B"],ic:"B"},
+ {t:"Vyjmenovaná slova po L",topics:["L"],ic:"L"},
+ {t:"Vyjmenovaná slova po M",topics:["M"],ic:"M"},
+ {t:"Vyjmenovaná slova po P",topics:["P"],ic:"P"},
+ {t:"Vyjmenovaná slova po S",topics:["S"],ic:"S"},
+ {t:"Vyjmenovaná slova po V a Z",topics:["V","Z"],ic:"VZ"},
+ {t:"Velká písmena",topics:["CAPS"],ic:"Aa"},
+ {t:"Doplňování písmen",topics:["DOPL"],ic:"i/y"},
+ {t:"Velký mix",topics:ALL_TOPICS,ic:"🎲"},
+ {t:"Souboj s bossem",topics:ALL_TOPICS,ic:"boss"}
+];
+
+const WORLDS = [
+ {id:"kostky",name:"Kostkový svět",sub:"Kopej, stav a těž správná písmena!",enemy:["🧟","🕷️","💀","🐷"],boss:"🧟‍♂️",proj:"⛏️",icon:"⛏️",deco:["🟫","🟩","💎","🪨","🌳","⛏️"]},
+ {id:"had",name:"Hadí aréna",sub:"Sežer správná písmena a vyrůst!",enemy:["🐍","🦎","🐛","🐊"],boss:"🐲",proj:"⚡",icon:"🐍",deco:["🍎","🐍","⭐","🍒","💠"]},
+ {id:"rytmus",name:"Neonový sprint",sub:"Skákej v rytmu přes ostny a překážky!",enemy:["🔺","🔷","🟪","🔶"],boss:"💠",proj:"✦",icon:"🔷",deco:["🔺","🔷","🟪","⬛","✦","🔶"]},
+ {id:"obby",name:"Parkourová věž",sub:"Skákej po blocích až na vrchol!",enemy:["🤖","👾","🎃","🤡"],boss:"🦾",proj:"🧱",icon:"🧱",deco:["🧱","🟥","🟦","🟨","🏁"]},
+ {id:"vesmir",name:"Vesmírná stanice",sub:"Zachraň galaxii před chybami!",enemy:["👽","👾","☄️","🛰️"],boss:"🛸",proj:"🚀",icon:"🚀",deco:["⭐","🪐","🚀","🌙","✨"]},
+ {id:"more",name:"Podmořské království",sub:"Ponoř se do hlubin pravopisu!",enemy:["🦈","🐙","🦀","🐡"],boss:"🦑",proj:"🔱",icon:"🔱",deco:["🐠","🫧","🐚","🐟","🪸"]},
+ {id:"drak",name:"Dračí hrad",sub:"Poraz draka a získej poklad!",enemy:["🦇","👹","🔥","🧌"],boss:"🐉",proj:"🗡️",icon:"🏰",deco:["🔥","💰","👑","🏰","💎"]}
+];
+
+
+/* ---------------------- HRDINOVÉ (vlastní pixel-art postavy) ---------------------- */
+const HEROES = {
+ miner:{n:"Horník",p:0,skin:"#e0ac69",shirt:"#c0392b",pants:"#5d4037",belt:"#3e2723",
+   top:R=>{R(2,1,9,3,"#f4c430");R(1,3,10,3,"#c9a227");R(5,1,6,2,"#fffbe0");R(2,4,9,4,"#5d4037");}},
+ ninja:{n:"Ninja",p:0,shirt:"#222",pants:"#222",belt:"#e63946",glove:"#222",mouth:false,
+   top:R=>{R(2,2,9,9,"#222");R(3,5,8,7,"#f1c27d");R(2,4,9,4,"#e63946");R(10,4,11,5,"#e63946");}},
+ robot:{n:"Robot",p:0,skin:"#b0bec5",shirt:"#90a4ae",pants:"#607d8b",glove:"#b0bec5",eyes:false,mouth:false,
+   top:R=>{R(5,0,6,1,"#78909c");R(5,0,6,0,"#ff1744");R(3,5,8,7,"#0d47a1");R(4,6,4,6,"#00e5ff");R(7,6,7,6,"#00e5ff");R(4,8,7,8,"#546e7a");},
+   chest:R=>R(5,11,6,12,"#00e5ff")},
+ knight:{n:"Rytíř",p:0,skin:"#9e9e9e",shirt:"#bdbdbd",sleeve:"#9e9e9e",pants:"#757575",glove:"#757575",eyes:false,mouth:false,
+   top:R=>{R(3,6,8,6,"#1a1a1a");R(4,8,4,8,"#555");R(7,8,7,8,"#555");R(5,0,6,1,"#d62828");R(7,0,8,0,"#d62828");},
+   chest:R=>{R(5,10,6,13,"#d62828");R(3,11,8,11,"#d62828");}},
+ archer:{n:"Lukostřelkyně",p:40,skin:"#c68642",shirt:"#388e3c",pants:"#5d4037",belt:"#6d4c41",
+   top:R=>{R(1,1,10,3,"#2e7d32");R(1,4,2,10,"#2e7d32");R(9,4,10,10,"#2e7d32");R(3,4,8,4,"#4a2c17");R(3,4,3,9,"#4a2c17");R(8,4,8,9,"#4a2c17");}},
+ pirate:{n:"Pirát",p:60,skin:"#8d5524",shirt:"#f1faee",pants:"#1d3557",
+   top:R=>{R(2,2,9,4,"#c1121f");R(10,3,11,5,"#c1121f");R(4,3,4,3,"#fff");R(7,2,7,2,"#fff");},
+   post:R=>{R(2,5,9,5,"#111");R(7,6,8,6,"#111");},chest:R=>{R(2,11,9,11,"#1d3557");R(2,13,9,13,"#1d3557");}},
+ diver:{n:"Potápěč",p:80,shirt:"#03045e",pants:"#03045e",boots:"#ffb703",glove:"#03045e",mouth:false,
+   top:R=>{R(2,2,9,3,"#03045e");R(2,4,9,7,"#0077b6");R(3,5,8,6,"#90e0ef");R(10,1,10,7,"#ffb703");R(9,8,10,8,"#ffb703");},chest:R=>R(2,11,9,11,"#ffb703")},
+ viking:{n:"Viking",p:100,skin:"#f1c27d",shirt:"#795548",pants:"#5d4037",belt:"#3e2723",
+   top:R=>{R(2,1,9,3,"#8d8d8d");R(5,1,6,3,"#bdbdbd");R(0,0,1,2,"#fff3e0");R(10,0,11,2,"#fff3e0");R(2,4,2,7,"#e07a1f");R(9,4,9,7,"#e07a1f");R(2,8,9,9,"#e07a1f");R(3,10,8,10,"#e07a1f");},
+   post:R=>R(5,8,6,8,"#7b3f00")},
+ gamer:{n:"Hráčka",p:120,skin:"#f1c27d",shirt:"#00b4d8",pants:"#023047",
+   top:R=>{R(2,2,9,4,"#7b2cbf");R(1,3,2,11,"#7b2cbf");R(9,3,10,11,"#7b2cbf");R(1,1,10,1,"#222");R(0,5,1,7,"#ff006e");R(10,5,11,7,"#ff006e");},
+   chest:R=>R(4,11,7,11,"#ffffff")},
+ astro:{n:"Kosmonaut",p:150,skin:"#eceff1",shirt:"#eceff1",pants:"#cfd8dc",glove:"#eceff1",boots:"#90a4ae",eyes:false,mouth:false,
+   top:R=>{R(1,1,10,10,"#eceff1");R(3,4,8,8,"#ffb300");R(4,5,4,5,"#fff8e1");R(1,1,1,1,"#cfd8dc");R(10,1,10,1,"#cfd8dc");},
+   chest:R=>{R(4,11,7,12,"#1e88e5");R(5,11,5,11,"#e53935");}},
+ wizard:{n:"Čaroděj",p:200,shirt:"#5e35b1",pants:"#4527a0",mouth:false,
+   top:R=>{R(5,0,6,0,"#5e35b1");R(4,1,7,1,"#5e35b1");R(3,2,8,2,"#5e35b1");R(1,3,10,3,"#4527a0");R(6,1,6,1,"#ffd60a");R(3,8,8,10,"#eeeeee");R(4,11,7,11,"#eeeeee");}},
+ hacker:{n:"Neonový hacker",p:250,skin:"#2b2d42",shirt:"#14213d",pants:"#000",glove:"#14213d",eyes:false,mouth:false,
+   top:R=>{R(1,1,10,4,"#14213d");R(1,5,2,10,"#14213d");R(9,5,10,10,"#14213d");R(3,6,8,6,"#39ff14");},chest:R=>R(4,11,7,11,"#39ff14")},
+ rider:{n:"Dračí jezdec",p:320,skin:"#e0ac69",shirt:"#6a040f",pants:"#370617",sleeve:"#9d0208",
+   top:R=>{R(2,1,9,3,"#d00000");R(2,0,2,0,"#d00000");R(5,0,5,0,"#d00000");R(8,0,8,0,"#d00000");R(2,4,2,5,"#d00000");R(9,4,9,5,"#d00000");},
+   chest:R=>{R(3,11,8,11,"#e85d04");R(4,12,7,12,"#e85d04");}},
+ king:{n:"Zlatý král",p:450,shirt:"#9d0208",sleeve:"#ffd60a",pants:"#370617",mouth:false,
+   top:R=>{R(2,0,2,0,"#ffd60a");R(5,0,6,0,"#ffd60a");R(9,0,9,0,"#ffd60a");R(2,1,9,2,"#ffd60a");R(5,1,6,1,"#e63946");R(2,3,9,3,"#6f4518");R(2,8,9,9,"#6f4518");},
+   chest:R=>R(5,10,6,13,"#ffd60a")},
+ guardian:{n:"Hvězdný strážce",p:700,skin:"#240046",shirt:"#5a189a",sleeve:"#7b2cbf",pants:"#3c096c",glove:"#ffd60a",eyes:false,mouth:false,
+   top:R=>{R(4,0,7,1,"#ffd60a");R(5,0,6,0,"#fff3b0");R(3,5,8,7,"#10002b");R(4,6,4,6,"#00f5d4");R(7,6,7,6,"#00f5d4");R(2,2,9,2,"#7b2cbf");},
+   chest:R=>{R(4,11,7,12,"#ffd60a");R(5,11,6,11,"#fff3b0");}}
+};
+const FREE_HEROES=["miner","ninja","robot","knight"];
+const HCACHE={};
+function heroSVG(id){
+  if(HCACHE[id]) return HCACHE[id];
+  const h=HEROES[id]||HEROES.miner, g=[...Array(16)].map(()=>Array(12).fill(null));
+  const R=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(y>=0&&y<16&&x>=0&&x<12)g[y][x]=c;};
+  const sk=h.skin||"#f1c27d", boots=h.boots||"#3b2a1a";
+  R(3,14,4,15,h.pants);R(7,14,8,15,h.pants);R(3,15,4,15,boots);R(7,15,8,15,boots);
+  R(2,10,9,13,h.shirt);R(0,10,1,12,h.sleeve||h.shirt);R(10,10,11,12,h.sleeve||h.shirt);R(0,13,1,13,h.glove||sk);R(10,13,11,13,h.glove||sk);
+  if(h.belt) R(2,13,9,13,h.belt);
+  if(h.chest) h.chest(R);
+  R(2,2,9,9,sk);
+  if(h.top) h.top(R);
+  if(h.eyes!==false){R(3,6,3,6,"#fff");R(4,6,4,6,"#2b2b2b");R(7,6,7,6,"#2b2b2b");R(8,6,8,6,"#fff");}
+  if(h.mouth!==false) R(5,8,6,8,"#8b4a2b");
+  if(h.post) h.post(R);
+  let r="";
+  g.forEach((row,y)=>row.forEach((c,x)=>{ if(c) r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`; }));
+  return HCACHE[id]=`<svg viewBox="0 0 12 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${r}</svg>`;
+}
+const heroHTML=(id,h)=>`<span class="hpx" style="height:${h}px;width:${h*.75}px">${heroSVG(id)}</span>`;
+
+
+const ACH = [
+ {id:"first",ic:"🎉",n:"První krok",d:"Dokonči první lekci",t:2,f:s=>s.played>=1},
+ {id:"l5",ic:"🏅",n:"Rozjezd",d:"Dokonči 5 lekcí",t:2.3,f:s=>s.played>=5},
+ {id:"l10",ic:"🎖️",n:"Dobrodruh",d:"Dokonči 10 lekcí",t:2.7,f:s=>s.played>=10},
+ {id:"l25",ic:"🗡️",n:"Bojovník",d:"Dokonči 25 lekcí",t:3.3,f:s=>s.played>=25},
+ {id:"l50",ic:"🛡️",n:"Rytíř pravopisu",d:"Dokonči 50 lekcí",t:4.2,f:s=>s.played>=50},
+ {id:"l100",ic:"👑",n:"Král pravopisu",d:"Dokonči 100 lekcí",t:5.5,f:s=>s.played>=100},
+ {id:"c50",ic:"✅",n:"Padesátka",d:"50 správných odpovědí",t:2.2,f:s=>s.correct>=50},
+ {id:"c200",ic:"💯",n:"Dvoustovka",d:"200 správných odpovědí",t:3,f:s=>s.correct>=200},
+ {id:"c500",ic:"🚀",n:"Pětistovka",d:"500 správných odpovědí",t:4,f:s=>s.correct>=500},
+ {id:"c1000",ic:"🌟",n:"Tisícovka",d:"1000 správných odpovědí",t:5,f:s=>s.correct>=1000},
+ {id:"c2000",ic:"🌌",n:"Legenda",d:"2000 správných odpovědí",t:6,f:s=>s.correct>=2000},
+ {id:"combo10",ic:"🔥",n:"Ohnivá série",d:"10 správně za sebou",t:2.8,f:s=>s.bestCombo>=10},
+ {id:"combo20",ic:"☄️",n:"Kometa",d:"20 správně za sebou",t:3.8,f:s=>s.bestCombo>=20},
+ {id:"combo30",ic:"🌋",n:"Sopka",d:"30 správně za sebou",t:4.8,f:s=>s.bestCombo>=30},
+ {id:"p1",ic:"⭐",n:"Bez chyby",d:"Lekce bez jediné chyby",t:2.2,f:s=>s.perfect>=1},
+ {id:"p5",ic:"🌠",n:"Ostrostřelec",d:"5 lekcí bez chyby",t:3.2,f:s=>s.perfect>=5},
+ {id:"p20",ic:"💫",n:"Mistr přesnosti",d:"20 lekcí bez chyby",t:4.5,f:s=>s.perfect>=20},
+ {id:"s3",ic:"📅",n:"Tři dny v řadě",d:"Hraj 3 dny po sobě",t:2.5,f:s=>s.streak>=3},
+ {id:"s7",ic:"🗓️",n:"Celý týden",d:"Hraj 7 dní po sobě",t:3.5,f:s=>s.streak>=7},
+ {id:"s14",ic:"🔥",n:"Dva týdny",d:"Hraj 14 dní po sobě",t:4.3,f:s=>s.streak>=14},
+ {id:"s30",ic:"🏆",n:"Měsíc v kuse",d:"Hraj 30 dní po sobě",t:5.8,f:s=>s.streak>=30},
+ {id:"fix10",ic:"👻",n:"Lovec duchů",d:"Oprav 10 chyb v Opravně",t:2.6,f:s=>(s.fixed||0)>=10},
+ ...WORLDS.map((w,i)=>({id:"w"+i,ic:w.icon,n:w.name,d:"Pokoř celý svět",t:3+i*.6,f:s=>s.done>=(i+1)*10}))
+];
+
+const PRAISE = ["Super!","Paráda!","Výborně!","Bomba!","Jsi hvězda!","Přesně tak!","Mistrovské!","Skvělá trefa!","Jako profík!","Úžasné!"];
+const OOPS = ["Ups, to nebylo ono","Skoro!","Tohle si zapamatuj","Nevadí, zkus to příště"];
+const DAILY_GOAL = 60;
+
+/* ---------------------- POMOCNÉ ---------------------- */
+const $ = s => document.querySelector(s);
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const capFirst = w => w.replace(/\p{L}/u, c=>c.toLocaleUpperCase("cs"));
+const lowFirst = w => w.replace(/\p{L}/u, c=>c.toLocaleLowerCase("cs"));
+const isCap = w => /^\P{L}*\p{Lu}/u.test(w);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+const dayDiff = (a,b) => Math.round((new Date(b.replace(/-/g,"/"))-new Date(a.replace(/-/g,"/")))/864e5);
+
+function parseGap(raw){
+  const [t,note] = raw.split("#");
+  const m = t.match(/\{([^}|]+)(?:\|([^}]+))?\}/);
+  const AUTO = {y:"i",i:"y","ý":"í","í":"ý","ú":"ů","ů":"ú"};
+  const ans = m[1], alt = m[2] || AUTO[ans];
+  const pre = t.slice(0,m.index), post = t.slice(m.index+m[0].length);
+  return {pre,post,ans,alt,note,full:pre+ans+post};
+}
+function wordAt(p){
+  const s=p.full; let a=p.pre.length, b=a+p.ans.length;
+  while(a>0 && /\p{L}/u.test(s[a-1])) a--;
+  while(b<s.length && /\p{L}/u.test(s[b])) b++;
+  return s.slice(a,b);
+}
+
+/* ---------------------- POLOŽKY ---------------------- */
+const ITEMS=[], BY_ID={};
+const add = it => { ITEMS.push(it); BY_ID[it.id]=it; };
+LETTERS.forEach(X=>{
+  GW[X].forEach(r=>add({id:"w:"+r,topic:X,kind:"gap",raw:r}));
+  GS[X].forEach(r=>add({id:"s:"+r,topic:X,kind:"gap",raw:r,sent:true}));
+  for(let i=0;i+3<VS[X].length;i++) add({id:`ser:${X}:${i}`,topic:X,kind:"series",X,i});
+  GW[X].filter(r=>/\{[ií]\}/.test(r)).forEach(r=>add({id:"int:"+r,topic:X,kind:"intruder",X,raw:r}));
+});
+Object.entries(DOPL).forEach(([sub,arr])=>arr.forEach(r=>add({id:"d:"+r,topic:"DOPL",sub,kind:"gap",raw:r})));
+CAPS_CHOICE.forEach(a=>add({id:"cc:"+a[0],topic:"CAPS",kind:"capsChoice",data:a}));
+CAPS_SENT.forEach(s=>{ add({id:"ct:"+s,topic:"CAPS",kind:"capsTap",s}); add({id:"cp:"+s,topic:"CAPS",kind:"capsPick",s}); });
+
+/* ---------------------- STAV ---------------------- */
+const KEY="pravopisnaVyprava_v1";
+function fresh(){ return {name:"",avatar:"miner",owned:[...FREE_HEROES],xp:0,gems:20,done:0,lessons:{},played:0,stats:{},correct:0,answered:0,bestCombo:0,perfect:0,streak:0,lastDay:null,freezes:0,daily:{day:null,xp:0,hit:false},ach:{},sound:true,fixed:0}; }
+let S;
+try{ S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ S = fresh(); }
+if(!HEROES[S.avatar]) S.avatar="miner";
+S.owned=[...new Set([...FREE_HEROES,...(S.owned||[]).filter(x=>HEROES[x])])];
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const lvlOf = xp => { let l=1; while(25*l*(l+1) <= xp) l++; return l; };
+const lvlStart = l => 25*(l-1)*l;
+let view="map", worldView=null;
+
+/* ---------------------- ZVUK ---------------------- */
+let AC=null;
+function tone(f,d,type="square",when=0,vol=.05){
+  if(!S.sound) return;
+  try{
+    if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
+    const t=AC.currentTime+when, o=AC.createOscillator(), g=AC.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t+d+.03);
+  }catch(e){}
+}
+const SFX = {
+  ok(){ tone(660,.1); tone(990,.18,"square",.09); },
+  bad(){ tone(200,.22,"sawtooth"); tone(140,.3,"sawtooth",.12); },
+  hit(){ tone(160,.12,"triangle",0,.12); tone(90,.15,"triangle",.05,.1); },
+  tap(){ tone(520,.05,"triangle",0,.04); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,.2,"square",i*.12)); },
+  fan(t){ const N=[523,659,784,880,1047,1319,1568,2093]; const n=Math.min(N.length,3+Math.round(t)); for(let i=0;i<n;i++) tone(N[i],.22,"square",i*.1); tone(N[n-1],.8,"triangle",n*.1,.07); if(t>=4) for(let i=0;i<n;i++) tone(N[i]/2,.3,"sawtooth",n*.1+.4+i*.08,.03); }
+};
+
+/* ---------------------- EFEKTY (canvas) ---------------------- */
+const fx={c:$("#fx"),ps:[],on:false,w:0,h:0}; fx.x=fx.c.getContext("2d");
+function fxResize(){ const d=devicePixelRatio||1; fx.w=innerWidth; fx.h=innerHeight; fx.c.width=fx.w*d; fx.c.height=fx.h*d; fx.x.setTransform(d,0,0,d,0,0); }
+addEventListener("resize",fxResize); fxResize();
+const COLORS=["#ff4d6d","#ffd60a","#4cc9f0","#80ed99","#c77dff","#ff9f1c","#ffffff"];
+function P(o){ fx.ps.push(Object.assign({x:0,y:0,vx:0,vy:0,g:.25,life:120,age:0,size:8,rot:0,vr:0,color:rnd(COLORS),type:"conf",drag:.99},o)); if(!fx.on){fx.on=true;requestAnimationFrame(fxLoop);} }
+function fxLoop(){
+  const x=fx.x; x.clearRect(0,0,fx.w,fx.h);
+  const list=fx.ps; fx.ps=[];
+  for(const p of list){
+    p.age++; if(p.age>=p.life) continue;
+    p.vx*=p.drag; p.vy=p.vy*p.drag+p.g; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    const a=Math.max(0,1-p.age/p.life);
+    if(p.type==="rocket"){
+      x.fillStyle="#fff"; x.globalAlpha=1; x.beginPath(); x.arc(p.x,p.y,3,0,7); x.fill();
+      P({type:"spark",x:p.x,y:p.y,vx:(Math.random()-.5),vy:1,g:.05,life:20,size:2,color:"#ffd60a"});
+      if(p.vy>-1.5){ explode(p.x,p.y,p.power); continue; }
+    } else if(p.type==="conf"){
+      x.save(); x.globalAlpha=Math.min(1,a*2); x.translate(p.x,p.y); x.rotate(p.rot); x.scale(1,Math.cos(p.age*.15));
+      x.fillStyle=p.color; x.fillRect(-p.size/2,-p.size/4,p.size,p.size/2); x.restore();
+    } else if(p.type==="spark"){
+      x.globalAlpha=a; x.fillStyle=p.color; x.beginPath(); x.arc(p.x,p.y,Math.max(.5,p.size*a),0,7); x.fill();
+    } else if(p.type==="emoji"){
+      x.save(); x.globalAlpha=Math.min(1,a*3); x.translate(p.x,p.y); x.rotate(p.rot); x.font=p.size+"px serif"; x.textAlign="center"; x.fillText(p.e,0,0); x.restore();
+    }
+    fx.ps.push(p);
+  }
+  x.globalAlpha=1;
+  if(fx.ps.length) requestAnimationFrame(fxLoop); else { fx.on=false; x.clearRect(0,0,fx.w,fx.h); }
+}
+function explode(x,y,power=1){
+  const c1=rnd(COLORS), c2=rnd(COLORS), n=Math.round(50*power);
+  for(let i=0;i<n;i++){ const ang=Math.random()*Math.PI*2, sp=2+Math.random()*5*Math.sqrt(power);
+    P({type:"spark",x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,g:.06,drag:.97,life:55+Math.random()*40,size:2.5+Math.random()*2,color:i%2?c1:c2}); }
+  tone(80+Math.random()*60,.25,"sawtooth",0,.03);
+}
+function rocket(power=1){ P({type:"rocket",x:fx.w*(.15+Math.random()*.7),y:fx.h,vx:(Math.random()-.5)*2,vy:-(11+Math.random()*5)*Math.sqrt(fx.h/800),g:.18,drag:1,life:400,power}); }
+function confetti(n,x,y,dir){ for(let i=0;i<n;i++) P({x,y,vx:dir*(3+Math.random()*12)+(Math.random()-.5)*6,vy:-(8+Math.random()*12),g:.28,drag:.985,life:150+Math.random()*80,size:6+Math.random()*7,vr:(Math.random()-.5)*.4}); }
+function emojiRain(list,n){ for(let i=0;i<n;i++) P({type:"emoji",e:rnd(list),x:Math.random()*fx.w,y:-30-Math.random()*fx.h*.7,vy:2+Math.random()*3,g:.04,drag:1,life:320,size:26+Math.random()*26,vr:(Math.random()-.5)*.08}); }
+function burstAt(el,n=30){ const r=el.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2; for(let i=0;i<n;i++){const ang=Math.random()*Math.PI*2,sp=3+Math.random()*7;P({x:cx,y:cy,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-3,g:.25,life:80+Math.random()*40,size:6+Math.random()*5,vr:.3});} }
+function shake(){ document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); setTimeout(()=>document.body.classList.remove("shake"),600); }
+function celebrate(t){
+  const W=curWorld(); const n=Math.round(35*t);
+  confetti(n,0,fx.h*.85,1); confetti(n,fx.w,fx.h*.85,-1);
+  if(t>=2) confetti(Math.round(n*.7),fx.w/2,fx.h*.7,0);
+  if(t>=2.5){ const r=Math.round((t-2)*5); for(let i=0;i<r;i++) setTimeout(()=>rocket(.8+t*.15), i*Math.max(90,260-t*30)); }
+  if(t>=3) shake();
+  if(t>=3.5) emojiRain(W.deco, Math.round(t*9));
+  if(t>=4.5){ emojiRain(["💎","⭐","🪙","🏆","👑"],Math.round(t*7)); setTimeout(()=>{confetti(n,0,fx.h*.5,1);confetti(n,fx.w,fx.h*.5,-1);shake();},1300); }
+  if(t>=5.5){ setTimeout(()=>{ for(let i=0;i<14;i++) setTimeout(()=>rocket(1.8),i*120); emojiRain([W.icon,"🎆","🎇","✨"],50); },2400); }
+}
+function floatText(txt,x,y,color){ const d=document.createElement("div"); d.className="floatTxt"; d.textContent=txt; d.style.left=x+"px"; d.style.top=y+"px"; if(color) d.style.color=color; document.body.appendChild(d); setTimeout(()=>d.remove(),1300); }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove("on"),2200); }
+
+/* ---------------------- SVĚT / TÉMA ---------------------- */
+let shownWorld=-1;
+function curWorld(){ return WORLDS[shownWorld<0?0:shownWorld]; }
+function setWorld(wi){
+  if(wi===shownWorld) return; shownWorld=wi;
+  const W=WORLDS[wi]; document.body.dataset.world=W.id;
+  const bg=$("#bgDeco"); bg.innerHTML="";
+  for(let i=0;i<14;i++){ const s=document.createElement("span"); s.textContent=rnd(W.deco); s.style.left=Math.random()*95+"%"; s.style.top=Math.random()*95+"%"; s.style.fontSize=(22+Math.random()*30)+"px"; s.style.animationDelay=(-Math.random()*9)+"s"; bg.appendChild(s); }
+}
+
+/* ---------------------- VÝBĚR OTÁZEK (opakování s rozestupem) ---------------------- */
+function score(it){
+  const st=S.stats[it.id];
+  if(!st) return 100+Math.random()*40;
+  const age=S.played-st.last;
+  let sc=Math.min(age,40)*2+(st.ok===false?60:0)+st.w*8-st.c*4+Math.random()*25;
+  if(age<3) sc-=150;
+  return sc;
+}
+function pickItems(topics,n,avoid=new Set()){
+  if(topics.length>1){
+    const per=Math.ceil(n/topics.length); let out=[];
+    shuffle(topics).forEach(t=>{ out=out.concat(pickItems([t],per,new Set([...avoid,...out.map(x=>x.id)]))); });
+    return shuffle(out).slice(0,n);
+  }
+  return ITEMS.filter(it=>topics.includes(it.topic)&&!avoid.has(it.id)).map(it=>[score(it),it]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
+}
+function reviewItems(){ return ITEMS.filter(it=>S.stats[it.id]&&S.stats[it.id].ok===false); }
+function buildLesson(idx){
+  const li=idx%10, blk=Math.floor(idx/10), plan=PLAN[li], boss=li===9, n=boss?16:12;
+  const prev=[...new Set(PLAN.slice(0,li).flatMap(p=>p.topics))];
+  const revT=(blk>0?ALL_TOPICS:prev).filter(t=>!plan.topics.includes(t));
+  const nR=(li>=8||!revT.length)?0:3;
+  const focus=pickItems(plan.topics,n-nR);
+  const rev=nR?pickItems(revT,nR,new Set(focus.map(x=>x.id))):[];
+  return shuffle([...focus,...rev]);
+}
+
+/* ---------------------- HORNÍ LIŠTA + NAVIGACE ---------------------- */
+function renderTop(){
+  const l=lvlOf(S.xp);
+  $("#top").innerHTML=`<div class="pill me">${heroHTML(S.avatar,28)}<span class="nm">${esc(S.name||"Hráč")}</span><span class="lvl">${l}</span></div>
+  <div class="pill" title="Dny v řadě">🔥 ${S.streak}</div><div class="pill" title="Diamanty">💎 ${S.gems}</div><div class="pill" title="Zkušenosti">⭐ ${S.xp}</div>`;
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{ SFX.tap(); view=b.dataset.v; render(); scrollTo(0,0); });
+function render(){
+  renderTop();
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+  ({map:renderMap,trophy:renderTrophy,shop:renderShop,profile:renderProfile})[view]();
+}
+
+/* ---------------------- MAPA ---------------------- */
+const OFFS=[0,70,105,70,0,-70,-105,-70,0,0];
+function renderMap(){
+  const maxBlk=Math.floor(S.done/10);
+  const blk=worldView==null?maxBlk:worldView;
+  const NW=WORLDS.length, wi=blk%NW, round=Math.floor(blk/NW), W=WORLDS[wi]; setWorld(wi);
+  const base=blk*10, doneIn=Math.max(0,Math.min(10,S.done-base));
+  const d=S.daily.day===today()?S.daily.xp:0;
+  const rev=reviewItems().length;
+  let h=`<div class="banner"><div class="wnav"><button id="wPrev" ${blk===0?"disabled":""}>◀</button>
+    <div><div class="ws">Svět ${blk+1}${round?` · kolo ${round+1}`:""}</div><div class="wn">${W.icon} ${W.name}</div><div class="ws">${W.sub}</div></div>
+    <button id="wNext" ${blk>=maxBlk?"disabled":""}>▶</button></div></div>
+  <div class="card goal"><b>🎯</b><div style="flex:1"><div style="font-weight:800;font-size:15px">Denní cíl: ${Math.min(d,DAILY_GOAL)} / ${DAILY_GOAL} ⭐</div><div class="bar"><div style="width:${Math.min(100,d/DAILY_GOAL*100)}%"></div></div></div><div style="font-weight:800">${doneIn}/10</div></div>`;
+  if(rev>=3) h+=`<button class="btn alt big" id="revBtn" style="margin-top:6px">👻 Opravna chyb (${rev})</button>`;
+  h+=`<div class="path">`;
+  for(let i=0;i<10;i++){
+    const idx=base+i, st=idx<S.done?"done":idx===S.done?"cur":"locked", boss=i===9;
+    const stars=S.lessons[idx]?.stars||0;
+    const ic=boss?W.boss:PLAN[i].ic;
+    h+=`<div class="nodeWrap" style="margin-left:${OFFS[i]*1.6}px">
+      ${st==="cur"?`<div class="hero">${heroHTML(S.avatar,52)}</div>`:""}
+      <div class="node ${boss?"boss":""} ${st}" data-i="${idx}" style="${PLAN[i].ic.length>2&&!boss?"font-size:24px":""}">${st==="locked"&&!boss?"🔒":ic}</div>
+      <div class="stars">${st==="done"?"⭐".repeat(stars)+"☆".repeat(3-stars):""}</div>
+      <div class="nlabel">${i+1}. ${PLAN[i].t}</div></div>`;
+  }
+  h+=`</div>`;
+  $("#view").innerHTML=h;
+  $("#wPrev").onclick=()=>{ worldView=blk-1; renderMap(); scrollTo(0,0); };
+  $("#wNext").onclick=()=>{ worldView=blk+1; if(worldView>=maxBlk) worldView=null; renderMap(); scrollTo(0,0); };
+  if($("#revBtn")) $("#revBtn").onclick=()=>startLesson({mode:"review"});
+  document.querySelectorAll(".node").forEach(n=>n.onclick=()=>{
+    const idx=+n.dataset.i;
+    if(idx>S.done){ toast("🔒 Nejdřív dokonči předchozí lekci!"); n.animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300}); return; }
+    startLesson({mode:"normal",idx});
+  });
+  const cur=document.querySelector(".node.cur"); if(cur&&worldView==null) setTimeout(()=>cur.scrollIntoView({block:"center",behavior:"smooth"}),150);
+}
+
+/* ---------------------- TROFEJE ---------------------- */
+function renderTrophy(){
+  const got=ACH.filter(a=>S.ach[a.id]).length;
+  $("#view").innerHTML=`<h2 class="titleW">🏆 Trofeje ${got}/${ACH.length}</h2><div class="grid">`+
+   ACH.map(a=>`<div class="card tile ${S.ach[a.id]?"":"lock"}"><div class="ic">${S.ach[a.id]?a.ic:"❔"}</div><b>${a.n}</b><small>${a.d}</small></div>`).join("")+`</div>`;
+}
+
+/* ---------------------- OBCHOD ---------------------- */
+function renderShop(){
+  $("#view").innerHTML=`<h2 class="titleW">🛒 Obchod</h2><div class="card" style="text-align:center"><b>Máš 💎 ${S.gems}</b><br><small>Diamanty získáš za lekce, hvězdy a poražené bossy.</small></div>
+  <div class="grid">
+   <div class="card tile"><div class="ic">🧊</div><b>Ochrana série</b><small>Zachrání tvou 🔥 sérii, když jeden den vynecháš. Máš: ${S.freezes}</small><button class="btn" style="margin-top:8px" id="buyF">💎 30</button></div>
+   ${Object.entries(HEROES).map(([id,h])=>{const own=S.owned.includes(id);return `<div class="card tile ${own?"":"shopLock"}"><div class="ic">${heroHTML(id,80)}</div><b>${h.n}</b><div style="margin-top:6px">${own?(S.avatar===id?`<b>✅ Vybráno</b>`:`<button class="btn ghost" data-sel="${id}">Vybrat</button>`):`<button class="btn" data-buy="${id}" data-p="${h.p}">💎 ${h.p}</button>`}</div></div>`;}).join("")}
+  </div>`;
+  $("#buyF").onclick=()=>{ if(S.gems<30) return toast("Nemáš dost diamantů 💎"); if(S.freezes>=3) return toast("Víc než 3 ochrany mít nejde"); S.gems-=30; S.freezes++; save(); SFX.win(); toast("🧊 Ochrana série koupena!"); render(); };
+  document.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>{ S.avatar=b.dataset.sel; save(); SFX.tap(); render(); });
+  document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{
+    const p=+b.dataset.p; if(S.gems<p) return toast(`Chybí ti ještě 💎 ${p-S.gems}`);
+    S.gems-=p; S.owned.push(b.dataset.buy); S.avatar=b.dataset.buy; save(); render();
+    showCele({t:2+p/300,ic:heroHTML(b.dataset.buy,150),title:"Nová postava!",sub:`Odemkl/a jsi hrdinu: ${HEROES[b.dataset.buy].n}`,tag:"OBCHOD"},()=>{hideOverlay();render();});
+  });
+}
+
+/* ---------------------- PROFIL ---------------------- */
+function renderProfile(){
+  const l=lvlOf(S.xp), a=lvlStart(l), b=lvlStart(l+1);
+  const agg={}; ALL_TOPICS.forEach(t=>agg[t]={c:0,w:0,seen:0,total:ITEMS.filter(i=>i.topic===t).length});
+  for(const [id,st] of Object.entries(S.stats)){ const it=BY_ID[id]; if(!it) continue; agg[it.topic].c+=st.c; agg[it.topic].w+=st.w; agg[it.topic].seen++; }
+  const acc=S.answered?Math.round(S.correct/S.answered*100):0;
+  $("#view").innerHTML=`<h2 class="titleW">${heroHTML(S.avatar,64)}<br>${esc(S.name||"Hráč")}</h2>
+  <div class="card sec"><b>Úroveň ${l}</b><div class="bar" style="margin:6px 0"><div style="width:${(S.xp-a)/(b-a)*100}%"></div></div><small>${S.xp-a} / ${b-a} ⭐ do další úrovně</small>
+   <div class="rstats" style="color:var(--ink)"><div style="background:#f1f3f5">Lekce<b>${S.played}</b></div><div style="background:#f1f3f5">Úspěšnost<b>${acc} %</b></div><div style="background:#f1f3f5">Správně<b>${S.correct}</b></div><div style="background:#f1f3f5">Nejdelší série<b>${S.bestCombo}</b></div></div></div>
+  <div class="card sec"><h3>📚 Co už umím</h3><small>Procento = úspěšnost · číslo vpravo = kolik různých úloh už jsi viděl/a</small>
+   ${ALL_TOPICS.map(t=>{const g=agg[t],p=g.c+g.w?Math.round(g.c/(g.c+g.w)*100):0;return `<div class="row"><div class="lbl">${TOPIC_NAMES[t].replace("Vyjmenovaná slova","Vyj. slova")}</div><div class="bar"><div style="width:${p}%"></div></div><small style="width:70px;text-align:right">${p} % · ${g.seen}/${g.total}</small><button class="btn ghost" style="font-size:14px;padding:2px 8px" data-pr="${t}">▶</button></div>`;}).join("")}
+  </div>
+  <div class="card sec"><h3>⚙️ Nastavení</h3>
+   <div class="row"><button class="btn ghost" id="snd">${S.sound?"🔊 Zvuk zapnutý":"🔇 Zvuk vypnutý"}</button><button class="btn ghost" id="ren">✏️ Změnit jméno</button></div>
+   <div class="row"><button class="btn alt" id="rst" style="background:#d00000">🗑️ Smazat postup</button></div></div>`;
+  $("#snd").onclick=()=>{ S.sound=!S.sound; save(); render(); };
+  $("#ren").onclick=()=>{ const n=prompt("Nové jméno:",S.name); if(n&&n.trim()){ S.name=n.trim().slice(0,20); save(); render(); } };
+  $("#rst").onclick=()=>{ if(confirm("Opravdu smazat celý postup? Tohle nejde vrátit.")){ S=fresh(); save(); worldView=null; shownWorld=-1; view="map"; onboarding(); } };
+  document.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>startLesson({mode:"practice",topic:b.dataset.pr}));
+}
+
+/* ---------------------- LEKCE ---------------------- */
+let L=null;
+function startLesson(o){
+  let items, title, foe, boss=false, idx=o.idx;
+  const W=curWorld();
+  if(o.mode==="normal"){ items=buildLesson(idx); boss=idx%10===9; title=PLAN[idx%10].t; foe=boss?W.boss:rnd(W.enemy); }
+  else if(o.mode==="review"){ items=shuffle(reviewItems()).slice(0,10); title="Opravna chyb"; foe="👻"; }
+  else { items=pickItems([o.topic],10); title="Trénink: "+TOPIC_NAMES[o.topic]; foe="🎯"; }
+  if(!items.length) return toast("Tady zatím nic není");
+  L={...o,queue:items,hpMax:items.length,hp:items.length,mistakes:0,combo:0,maxCombo:0,crits:0,boss,title,foe,missed:new Set()};
+  $("#lesson").classList.remove("hidden"); document.body.style.overflow="hidden";
+  $("#me").innerHTML=heroHTML(S.avatar,84); $("#foeE").textContent=foe; $("#foeE").className="fighter";
+  $("#foe").classList.toggle("boss",boss); $("#bossTag").classList.toggle("hidden",!boss);
+  $("#combo").textContent=""; $("#combo").className="";
+  updBars(); hideSheet(); $("#lesson").scrollTop=0;
+  if(boss){ SFX.fan(2); floatText("⚔️ BOSS! ⚔️",innerWidth/2,innerHeight*.35,"#ff4d6d"); shake(); }
+  nextQ();
+}
+function updBars(){ $("#hpfill").style.width=(L.hp/L.hpMax*100)+"%"; $("#pfill").style.width=((L.hpMax-L.hp)/L.hpMax*100)+"%"; }
+$("#lClose").onclick=()=>{ if(confirm("Opravdu chceš lekci ukončit? Postup v lekci se ztratí.")) closeLesson(); };
+function closeLesson(){ L=null; $("#lesson").classList.add("hidden"); document.body.style.overflow=""; hideSheet(); render(); }
+
+function nextQ(){
+  hideSheet();
+  if(!L.queue.length) return winLesson();
+  L.cur=L.queue.shift(); L.t0=Date.now(); L.locked=false;
+  const it=L.cur, q=$("#qArea");
+  const head=`<div class="qtopic">${esc(L.title)}</div>`;
+  const keys=(opts)=>opts.map((o,i)=>`<button class="opt" data-v="${esc(o)}"><span class="k">${i+1}</span>${esc(o)}</button>`).join("");
+  if(it.kind==="gap"){
+    const p=parseGap(it.raw); L.p=p;
+    const prompt=it.sent?"Doplň písmeno do věty":it.sub==="PAROVE"?"Které písmeno chybí?":it.sub==="JE"?"Co patří do mezery?":it.sub==="UU"?"Doplň ú nebo ů":"Doplň i / y";
+    q.innerHTML=`${head}<div class="qprompt">${prompt}</div><div class="qtext ${it.sent?"sent":""}">${esc(p.pre)}<span class="gap">_</span>${esc(p.post)}</div><div class="opts">${keys(shuffle([p.ans,p.alt]))}</div>`;
+    bindOpts(v=>{ const ok=v===p.ans; const g=q.querySelector(".gap"); g.textContent=p.ans; g.className="gap "+(ok?"ok":"bad"); return [ok,explainGap(it,p),p.full]; });
+  }
+  else if(it.kind==="series"){
+    const list=VS[it.X].slice(it.i,it.i+4), hole=Math.floor(Math.random()*4), right=list[hole];
+    const iw=GW[it.X].filter(r=>/\{[ií]\}/.test(r)).map(r=>parseGap(r).full);
+    const other=rnd(LETTERS.filter(x=>x!==it.X));
+    const opts=shuffle([right,rnd(iw),rnd(VS[other])]);
+    q.innerHTML=`${head}<div class="qprompt">Které slovo chybí v řadě vyjmenovaných slov po ${it.X}?</div><div class="series">${list.map((w,i)=>i===hole?`<span class="q">?</span>`:`<span>${esc(w)}</span>`).join("")}</div><div class="opts list">${keys(opts)}</div>`;
+    bindOpts(v=>{ q.querySelector(".series .q").textContent=right; return [v===right,`Celá řada po ${it.X}: ${VS[it.X].join(", ")}.`,right]; });
+  }
+  else if(it.kind==="intruder"){
+    const odd=parseGap(it.raw).full, opts=shuffle([odd,...shuffle(VS[it.X]).slice(0,3)]);
+    q.innerHTML=`${head}<div class="qprompt">Které slovo <u>NENÍ</u> vyjmenované slovo po ${it.X}?</div><div class="opts list">${keys(opts)}</div>`;
+    bindOpts(v=>[v===odd,`„${odd}“ není vyjmenované slovo, proto se píše s i/í. Vyjmenovaná po ${it.X}: ${VS[it.X].join(", ")}.`,odd]);
+  }
+  else if(it.kind==="capsChoice"){
+    const a=it.data, right=a[0], opts=shuffle(a.slice(0,-1));
+    q.innerHTML=`${head}<div class="qprompt">Jak se to píše správně?</div><div class="opts list">${keys(opts)}</div>`;
+    bindOpts(v=>[v===right,a[a.length-1],right]);
+  }
+  else if(it.kind==="capsPick"){
+    const right=it.s, opts=shuffle(capsVariants(right));
+    q.innerHTML=`${head}<div class="qprompt">Která věta je napsaná správně?</div><div class="opts list words">${keys(opts)}</div>`;
+    bindOpts(v=>[v===right,"Velké písmeno píšeme na začátku věty a u vlastních jmen (lidé, zvířata, města, řeky, hory, státy…).",right]);
+  }
+  else if(it.kind==="capsTap"){
+    const words=it.s.split(" "), need=words.map(isCap), sel=words.map(()=>false);
+    q.innerHTML=`${head}<div class="qprompt">Klepni na slova, která mají začínat VELKÝM písmenem</div><div class="chips">${words.map((w,i)=>`<button class="chip" data-i="${i}">${esc(w.toLocaleLowerCase("cs"))}</button>`).join("")}</div><button class="btn big" id="checkBtn">Zkontrolovat</button>`;
+    q.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ if(L.locked) return; const i=+c.dataset.i; sel[i]=!sel[i]; SFX.tap(); c.classList.toggle("sel",sel[i]); c.textContent=sel[i]?capFirst(words[i].toLocaleLowerCase("cs")):words[i].toLocaleLowerCase("cs"); });
+    $("#checkBtn").onclick=()=>{
+      if(L.locked) return;
+      const ok=need.every((n,i)=>n===sel[i]);
+      q.querySelectorAll(".chip").forEach((c,i)=>{ c.textContent=need[i]?capFirst(words[i].toLocaleLowerCase("cs")):words[i].toLocaleLowerCase("cs"); c.classList.remove("sel"); if(need[i]&&sel[i]) c.classList.add("ok"); else if(need[i]!==sel[i]) c.classList.add("miss"); });
+      $("#checkBtn").remove();
+      answer(ok,"Velké písmeno: na začátku věty a u vlastních jmen. Správně: „"+it.s+"“",it.s);
+    };
+  }
+}
+function capsVariants(s){
+  const w=s.split(" "), out=new Set([s]);
+  const capI=w.map((x,i)=>i>0&&isCap(x)?i:-1).filter(i=>i>=0);
+  const lowI=w.map((x,i)=>i>0&&!isCap(x)&&x.replace(/\P{L}/gu,"").length>3?i:-1).filter(i=>i>=0);
+  let g=0;
+  while(out.size<3&&g++<40){
+    const c=[...w], r=Math.random();
+    if(r<.55&&capI.length){ const i=rnd(capI); c[i]=lowFirst(c[i]); }
+    else if(r<.9&&lowI.length){ const i=rnd(lowI); c[i]=capFirst(c[i]); }
+    else c[0]=lowFirst(c[0]);
+    out.add(c.join(" "));
+  }
+  return [...out];
+}
+function explainGap(it,p){
+  if(p.note) return p.note;
+  const w=wordAt(p);
+  if(LETTERS.includes(it.topic)) return /[yý]/.test(p.ans)?`„${w}“ je vyjmenované (nebo příbuzné) slovo po ${it.topic} → píšeme ${p.ans}.`:`„${w}“ není vyjmenované ani příbuzné slovo → píšeme ${p.ans}.`;
+  if(it.sub==="TVRDE") return `Po tvrdé souhlásce (h, ch, k, r, d, t, n) píšeme y/ý → „${w}“.`;
+  if(it.sub==="MEKKE") return `Po měkké souhlásce (ž, š, č, ř, c, j, ď, ť, ň) píšeme i/í → „${w}“.`;
+  if(it.sub==="UU") return p.ans==="ú"?`Na začátku slova píšeme ú → „${w}“.`:`Uprostřed a na konci slova píšeme ů → „${w}“.`;
+  return `Správně: „${w}“.`;
+}
+function bindOpts(check){
+  const q=$("#qArea");
+  q.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(L.locked) return;
+    const [ok,expl,right]=check(b.dataset.v);
+    q.querySelectorAll(".opt").forEach(x=>{ if(x.dataset.v===right) x.classList.add("ok"); });
+    if(!ok) b.classList.add("bad");
+    answer(ok,expl,right);
+  });
+}
+function answer(ok,expl){
+  L.locked=true;
+  const it=L.cur, st=S.stats[it.id]||(S.stats[it.id]={c:0,w:0,last:0,ok:null});
+  const wasWrong=st.ok===false;
+  st.last=S.played; S.answered++;
+  const fast=(Date.now()-L.t0)<(it.sent||it.kind.startsWith("caps")?7000:4000);
+  if(ok){
+    st.c++; st.ok=true; S.correct++; L.hp--; L.combo++; L.maxCombo=Math.max(L.maxCombo,L.combo); S.bestCombo=Math.max(S.bestCombo,L.combo);
+    if(wasWrong&&L.mode==="review") S.fixed=(S.fixed||0)+1;
+    if(fast&&!L.missed.has(it.id)) L.crits++;
+    SFX.ok(); attack(fast&&!L.missed.has(it.id));
+    const c=$("#combo"); c.textContent=L.combo>=2?`⚡${L.combo}×`:""; c.className=L.combo>=5?"hot":"";
+    if(L.combo>0&&L.combo%5===0){ const r=$("#foeE").getBoundingClientRect(); floatText(`SÉRIE ${L.combo}! 🔥`,innerWidth/2,r.top+20); confetti(20+L.combo*3,0,innerHeight*.6,1); confetti(20+L.combo*3,innerWidth,innerHeight*.6,-1); if(L.combo>=10) shake(); tone(1320,.15,"square",.15); }
+  } else {
+    st.w++; st.ok=false; L.mistakes++; L.combo=0; L.missed.add(it.id); $("#combo").textContent=""; $("#combo").className="";
+    L.queue.push(it); SFX.bad(); foeAttack();
+  }
+  updBars(); save();
+  showSheet(ok, ok?rnd(PRAISE):rnd(OOPS), expl);
+}
+function attack(crit){
+  const me=$("#me").getBoundingClientRect(), fo=$("#foeE").getBoundingClientRect();
+  const p=document.createElement("div"); p.className="proj"; p.textContent=curWorld().proj; document.body.appendChild(p);
+  const sx=me.left+me.width/2-20, sy=me.top+10, ex=fo.left+fo.width/2-20, ey=fo.top+10;
+  p.animate([{transform:`translate(${sx}px,${sy}px) rotate(0)`},{transform:`translate(${(sx+ex)/2}px,${sy-70}px) rotate(360deg)`},{transform:`translate(${ex}px,${ey}px) rotate(720deg)`}],{duration:380,easing:"ease-in"}).onfinish=()=>{
+    p.remove(); SFX.hit(); const f=$("#foeE"); f.classList.remove("hit"); void f.offsetWidth; f.classList.add("hit");
+    burstAt(f,crit?40:16);
+    floatText(crit?"KRITICKÝ ZÁSAH! 💥":"-1",fo.left+fo.width/2,fo.top-10,crit?"#ffd60a":"#fff");
+    if(L&&L.hp===0){ f.classList.add("dead"); setTimeout(()=>burstAt(f,90),300); }
+  };
+}
+function foeAttack(){
+  $("#foeE").animate([{transform:"translateX(0)"},{transform:"translateX(-120px) scale(1.2)"},{transform:"translateX(0)"}],{duration:380});
+  setTimeout(()=>{ const m=$("#me"); m.classList.remove("shakeMe"); void m.offsetWidth; m.classList.add("shakeMe"); const f=$("#flash"); f.style.opacity=.35; setTimeout(()=>f.style.opacity=0,180); },190);
+}
+function showSheet(ok,title,expl){
+  const s=$("#sheet"); s.className=ok?"ok":"bad";
+  s.querySelector(".in").innerHTML=`<h3>${ok?"✅ ":"❌ "}${esc(title)}</h3><p>${esc(expl||"")}</p><button class="btn big">Pokračovat ⏎</button>`;
+  requestAnimationFrame(()=>s.classList.add("show"));
+  s.querySelector(".btn").onclick=()=>{ SFX.tap(); nextQ(); };
+}
+function hideSheet(){ $("#sheet").classList.remove("show"); }
+
+/* ---------------------- KONEC LEKCE + OSLAVY ---------------------- */
+function winLesson(){
+  hideSheet();
+  const o=L, W=curWorld(), q=[];
+  const stars=o.mistakes===0?3:o.mistakes<=2?2:1;
+  const lvlBefore=lvlOf(S.xp);
+  let xp=10+o.hpMax*2+Math.floor(o.maxCombo/2)*2+o.crits+(o.boss?20:0);
+  let gems=stars*3+(o.boss?15:0);
+  let first=false;
+  if(o.mode==="normal"){
+    const prev=S.lessons[o.idx]?.stars||0;
+    S.lessons[o.idx]={stars:Math.max(prev,stars)};
+    if(o.idx===S.done){ S.done++; first=true; gems+=5; }
+  } else { xp=Math.round(xp*.7); gems=stars*2; }
+  if(stars===3) S.perfect++;
+  S.played++; S.xp+=xp; S.gems+=gems;
+  // série dnů
+  const t=today();
+  if(S.lastDay!==t){
+    const gap=S.lastDay?dayDiff(S.lastDay,t):1;
+    if(gap===1||!S.lastDay) S.streak++;
+    else if(gap>1&&S.freezes>=gap-1){ S.freezes-=gap-1; S.streak++; q.push({t:2,ic:"🧊",title:"Série zachráněna!",sub:"Ochrana série udržela tvůj 🔥 oheň.",tag:"SÉRIE"}); }
+    else S.streak=1;
+    S.lastDay=t;
+  }
+  if(S.daily.day!==t) S.daily={day:t,xp:0,hit:false};
+  S.daily.xp+=xp;
+  if(!S.daily.hit&&S.daily.xp>=DAILY_GOAL){ S.daily.hit=true; S.gems+=10; q.push({t:2.2,ic:"🎯",title:"Denní cíl splněn!",sub:"Bonus +10 💎. Zítra zase!",tag:"DENNÍ CÍL"}); }
+  const lvlAfter=lvlOf(S.xp);
+  if(lvlAfter>lvlBefore) q.push({t:Math.min(6,2+lvlAfter*.2),ic:"🆙",title:`Úroveň ${lvlAfter}!`,sub:`Postoupil/a jsi na úroveň ${lvlAfter}. Jen tak dál!`,tag:"LEVEL UP"});
+  if(o.mode==="normal"&&first&&o.idx%10===9){
+    const blk=Math.floor(o.idx/10), nx=WORLDS[(blk+1)%WORLDS.length];
+    S.gems+=30;
+    q.push({t:Math.min(6.5,3.2+blk*.55),ic:"🏆",title:`${WORLDS[blk%WORLDS.length].name} pokořen!`,sub:`Porazil/a jsi bosse a získal/a +30 💎. Otevírá se nový svět: ${nx.icon} ${nx.name}!`,tag:`SVĚT ${blk+1} HOTOVÝ`});
+  }
+  ACH.forEach(a=>{ if(!S.ach[a.id]&&a.f(S)){ S.ach[a.id]=t; if(!a.id.startsWith("w")) q.push({t:a.t,ic:a.ic,title:"Nová trofej!",sub:`${a.n} – ${a.d}`,tag:"TROFEJ"}); } });
+  q.sort((a,b)=>a.t-b.t);
+  save();
+  const acc=Math.round(o.hpMax/(o.hpMax+o.mistakes)*100);
+  setTimeout(()=>{
+    SFX.win(); celebrate(stars===3?1.8:1.2);
+    const ov=$("#overlay"); ov.classList.remove("hidden");
+    ov.innerHTML=`<div class="cele result"><div class="ic">${o.boss?"👑":"🎉"}</div><h1>${o.boss?"Boss poražen!":"Vítězství!"}</h1>
+     <div class="stars3">${[0,1,2].map(i=>`<span class="${i<stars?"on":""}" style="animation-delay:${.3+i*.3}s">⭐</span>`).join("")}</div>
+     <div class="rstats"><div>Přesnost<b>${acc} %</b></div><div>Zkušenosti<b>+${xp} ⭐</b></div><div>Diamanty<b>+${gems} 💎</b></div><div>Nejdelší série<b>⚡${o.maxCombo}</b></div></div>
+     ${o.crits?`<p>💥 Kritických zásahů: ${o.crits}</p>`:""}
+     <button class="btn big" id="resOk">Pokračovat ⏎</button></div>`;
+    [0,1,2].forEach(i=>{ if(i<stars) setTimeout(()=>tone(880+i*220,.15,"square"),300+i*300); });
+    $("#resOk").onclick=()=>{
+      L=null; $("#lesson").classList.add("hidden"); document.body.style.overflow="";
+      worldView=null; render();
+      runQueue(q,()=>{ hideOverlay(); render(); });
+    };
+  },o.hp===0?1100:200);
+}
+function runQueue(q,done){ if(!q.length) return done(); showCele(q.shift(),()=>runQueue(q,done)); }
+function showCele(c,next){
+  const ov=$("#overlay"); ov.classList.remove("hidden");
+  const tier=c.t>=5?5:c.t>=4?4:c.t>=3?3:2;
+  ov.innerHTML=`<div class="cele t${tier}">${tier>=3?`<div class="rays"></div>`:""}<div class="tag">${esc(c.tag||"")}</div><div class="ic">${c.ic}</div><h1>${esc(c.title)}</h1><p>${esc(c.sub)}</p><button class="btn big" id="celeOk">${tier>=4?"Jsem legenda! 🚀":"Hurá! ⏎"}</button></div>`;
+  SFX.fan(c.t); celebrate(c.t);
+  $("#celeOk").onclick=()=>{ SFX.tap(); next(); };
+}
+function hideOverlay(){ $("#overlay").classList.add("hidden"); $("#overlay").innerHTML=""; }
+
+/* ---------------------- KLÁVESNICE ---------------------- */
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT") return;
+  if(e.key==="Enter"){
+    const ovOn=!$("#overlay").classList.contains("hidden"), lesOn=!$("#lesson").classList.contains("hidden");
+    const b=ovOn?$("#overlay .btn"):lesOn?($("#sheet.show .btn")||$("#checkBtn")):null;
+    if(b){ b.click(); e.preventDefault(); }
+    return;
+  }
+  if(!L||L.locked||!$("#overlay").classList.contains("hidden")) return;
+  const n=parseInt(e.key,10);
+  if(n>=1){ const bs=document.querySelectorAll("#qArea .opt"); if(bs[n-1]) bs[n-1].click(); }
+});
+
+/* ---------------------- ÚVOD ---------------------- */
+function onboarding(){
+  setWorld(0); renderTop(); $("#view").innerHTML="";
+  const ov=$("#overlay"); ov.classList.remove("hidden");
+  let av=S.avatar;
+  ov.innerHTML=`<div class="modal"><div style="display:flex;justify-content:center;gap:4px">${["rider","astro","wizard"].map(h=>heroHTML(h,60)).join("")}</div><h1>Pravopisná výprava</h1>
+   <p>Projdi 7 světů, poraz bosse a staň se legendou češtiny!</p>
+   <b>Jak se jmenuješ?</b><input id="nm" maxlength="20" placeholder="Tvoje jméno" value="${esc(S.name)}">
+   <b>Vyber si hrdinu</b><div class="avs">${FREE_HEROES.map(a=>`<button data-a="${a}" class="${a===av?"on":""}">${heroHTML(a,64)}<small>${HEROES[a].n}</small></button>`).join("")}</div>
+   <button class="btn big" id="go">Začít výpravu! 🚀</button></div>`;
+  ov.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{ av=b.dataset.a; ov.querySelectorAll("[data-a]").forEach(x=>x.classList.toggle("on",x===b)); SFX.tap(); });
+  $("#go").onclick=()=>{ const n=$("#nm").value.trim(); if(!n){ $("#nm").focus(); return toast("Napiš své jméno 🙂"); } S.name=n; S.avatar=av; save(); hideOverlay(); render(); celebrate(1.5); SFX.win(); };
+}
+
+if(!S.name) onboarding(); else render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
